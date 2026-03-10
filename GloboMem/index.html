@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>UNITIVA - Cooperação Internacional</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="top-bar"></div>
+    
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="UNITIVA Logo" class="unitiva-logo">
+            <div class="header-text">
+                <h1>Cooperação Internacional</h1>
+                <p>Acordos e parcerias globais da UNITIVA</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <i class="fas fa-globe-africa stat-icon"></i>
+            <div class="stat-number" id="totalPaises">11</div>
+            <div class="stat-label">Países</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-file-signature stat-icon"></i>
+            <div class="stat-number" id="totalMemorandos">50+</div>
+            <div class="stat-label">Memorandos</div>
+        </div>
+        <div class="stat-card">
+            <i class="fas fa-university stat-icon"></i>
+            <div class="stat-number" id="totalInstituicoes">30+</div>
+            <div class="stat-label">Instituições</div>
+        </div>
+    </section>
+
+    <div class="main-container">
+        <div class="map-wrapper">
+            <div id="map"></div>
+        </div>
+
+        <div class="sidebar">
+            <div class="search-section">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Pesquisar instituição..."
+                    />
+                </div>
+
+                <div class="country-selector">
+                    <label for="countrySelect">
+                        <i class="fas fa-map-marker-alt"></i> País:
+                    </label>
+                    <select id="countrySelect" class="country-dropdown">
+                        <option value="">-- Escolha um país --</option>
+                    </select>
+                </div>
+
+                <div class="tipo-filter-section">
+                    <h4 class="filter-title">
+                        <i class="fas fa-filter"></i> Tipo de instituição
+                    </h4>
+                    <div class="tipo-filter-tabs" id="tipoFilterTabs"></div>
+                </div>
+            </div>
+
+            <div class="results-info" id="resultsInfo">
+                <span><i class="fas fa-file-signature"></i> Memorandos:</span>
+                <span id="resultCount">0</span>
+            </div>
+
+            <div class="agreements-panel" id="agreements">
+                <div class="select-country-message">
+                    <i class="fas fa-hand-pointer"></i>
+                    <h3>Selecione um país</h3>
+                    <p>Clique no mapa ou escolha no menu para ver os memorandos</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

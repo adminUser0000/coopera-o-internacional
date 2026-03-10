@@ -1,0 +1,619 @@
+:root {
+    --primary-blue: #002147;
+    --accent-gold: #FFB81C;
+    --accent-red: #C41E3A;
+    --light-gray: #f8f9fa;
+    --border-color: #e9ecef;
+    --beige-light: #F5F5DC;
+    --beige-medium: #E8E4D7;
+    --shadow-sm: 0 5px 15px rgba(0,0,0,0.05);
+    --shadow-md: 0 10px 25px rgba(0,0,0,0.1);
+    --shadow-lg: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #F5F5DC 0%, #E8DCC4 100%);
+    color: #2d3748;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent; /* Remove highlight ao tocar */
+}
+
+.top-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-gold) 0%, var(--accent-red) 50%, var(--primary-blue) 100%);
+}
+
+/* ===== HEADER MOBILE-FIRST ===== */
+header {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #1a365d 100%);
+    color: white;
+    padding: 15px;
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.unitiva-logo {
+    height: 50px;
+    width: auto;
+    background: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-md);
+}
+
+.header-text {
+    text-align: center;
+}
+
+.header-text h1 {
+    font-size: 20px;
+    margin-bottom: 4px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.header-text p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+/* ===== STATS CARDS - MELHORADO PARA MOBILE ===== */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 15px 10px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background: white;
+    padding: 12px 5px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    border: 1px solid rgba(0,0,0,0.05);
+    min-height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.stat-icon {
+    font-size: 20px;
+    color: var(--accent-red);
+    margin-bottom: 4px;
+}
+
+.stat-number {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary-blue);
+    line-height: 1.2;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #718096;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 12px 25px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* ===== MAPA - MELHORADO PARA MOBILE ===== */
+.map-wrapper {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    border: 2px solid white;
+    height: 300px; /* Aumentado de 250px para 300px */
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.search-section {
+    padding: 15px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent-red);
+    font-size: 16px;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 14px 15px 14px 45px; /* Aumentado para melhor toque */
+    border: 1px solid transparent;
+    border-radius: 30px;
+    font-size: 16px; /* Aumentado para melhor leitura */
+    transition: all 0.3s ease;
+    background: white;
+    box-shadow: var(--shadow-sm);
+    -webkit-appearance: none; /* Remove estilos padrão do iOS */
+}
+
+#searchInput:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 5px 15px rgba(255,184,28,0.2);
+}
+
+.country-selector {
+    margin-bottom: 15px;
+}
+
+.country-selector label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--primary-blue);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.country-selector label i {
+    color: var(--accent-red);
+    margin-right: 5px;
+}
+
+.country-dropdown {
+    width: 100%;
+    padding: 14px 15px; /* Aumentado para melhor toque */
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--primary-blue);
+    background: white;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C41E3A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 16px;
+}
+
+/* ===== FILTROS - MELHORADOS PARA MOBILE ===== */
+.tipo-filter-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.filter-title {
+    color: var(--primary-blue);
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter-title i {
+    color: var(--accent-red);
+    font-size: 15px;
+}
+
+.tipo-filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tipo-filter-tab {
+    padding: 10px 12px; /* Aumentado padding */
+    border: none;
+    background: white;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #4a5568;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+    flex: 1 1 auto;
+    min-width: calc(50% - 4px); /* 2 por linha no mobile */
+    justify-content: center;
+    line-height: 1.2;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.tipo-filter-tab i {
+    font-size: 13px;
+}
+
+.tipo-filter-tab.active {
+    background: var(--primary-blue);
+    color: white;
+    border-color: var(--accent-gold);
+}
+
+/* Cores dos filtros ativos */
+.tipo-filter-tab[data-tipo="academico"].active { background: #002147; }
+.tipo-filter-tab[data-tipo="financeiro"].active { background: #C41E3A; }
+.tipo-filter-tab[data-tipo="governamental"].active { background: #FFB81C; color: #002147; }
+.tipo-filter-tab[data-tipo="empresarial"].active { background: #2E7D32; }
+.tipo-filter-tab[data-tipo="saude"].active { background: #00A896; }
+.tipo-filter-tab[data-tipo="cultural"].active { background: #9C27B0; }
+
+.results-info {
+    padding: 12px 15px;
+    background: var(--light-gray);
+    font-size: 14px;
+    color: var(--primary-blue);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===== PANEL DE ACORDOS - MELHORADO ===== */
+.agreements-panel {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8fafc;
+    max-height: 450px; /* Aumentado */
+}
+
+.select-country-message {
+    text-align: center;
+    padding: 40px 15px;
+    color: #a0aec0;
+    background: var(--light-gray);
+    border-radius: 12px;
+    margin: 5px;
+}
+
+.select-country-message i {
+    font-size: 40px;
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+}
+
+.select-country-message h3 {
+    color: var(--primary-blue);
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+.select-country-message p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.country-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #1a365d 100%);
+    border-radius: 12px;
+    color: white;
+}
+
+.country-header h2 {
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.country-header .country-flag {
+    font-size: 28px;
+}
+
+/* ===== CARDS DE ACORDOS - MELHORADOS ===== */
+.agreement-card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 15px;
+    margin-bottom: 15px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--accent-red);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.agreement-number {
+    display: inline-block;
+    background: var(--primary-blue);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.agreement-card h4 {
+    color: var(--primary-blue);
+    font-size: 18px;
+    margin: 10px 0;
+    font-weight: 600;
+    padding-right: 80px; /* Espaço para o badge */
+    line-height: 1.3;
+}
+
+.agreement-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 10px 0;
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.agreement-detail i {
+    color: var(--accent-red);
+    width: 18px;
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.agreement-desc {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-color);
+    color: #718096;
+    font-style: italic;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.tipo-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    float: right;
+    position: absolute;
+    top: 18px;
+    right: 15px;
+    white-space: nowrap;
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Cores dos badges */
+.academico-badge { background: #002147; }
+.financeiro-badge { background: #C41E3A; }
+.governamental-badge { background: #FFB81C; color: #002147; }
+.empresarial-badge { background: #2E7D32; }
+.saude-badge { background: #00A896; }
+.cultural-badge { background: #9C27B0; }
+.outro-badge { background: #757575; }
+
+.ver-mais-btn {
+    background: transparent;
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    padding: 10px 15px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ver-mais-btn:hover {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.ver-mais-btn:active {
+    transform: scale(0.98);
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px 15px;
+    color: #a0aec0;
+}
+
+.no-results i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: var(--accent-gold);
+}
+
+/* ===== SCROLLBAR PERSONALIZADA ===== */
+::-webkit-scrollbar {
+    width: 4px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent-red);
+    border-radius: 4px;
+}
+
+/* ===== TABLET (768px ou mais) ===== */
+@media (min-width: 768px) {
+    header {
+        padding: 25px 30px;
+    }
+    
+    .logo-container {
+        flex-direction: row;
+        text-align: left;
+    }
+    
+    .header-text {
+        text-align: left;
+    }
+    
+    .header-text h1 {
+        font-size: 28px;
+    }
+    
+    .header-text p {
+        font-size: 15px;
+    }
+    
+    .unitiva-logo {
+        height: 70px;
+    }
+    
+    .stats {
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .stat-card {
+        padding: 15px;
+    }
+    
+    .stat-number {
+        font-size: 28px;
+    }
+    
+    .map-wrapper {
+        height: 350px;
+    }
+    
+    .tipo-filter-tab {
+        min-width: auto; /* Volta ao normal no tablet */
+        flex: 0 1 auto;
+    }
+    
+    .agreements-panel {
+        max-height: 500px;
+    }
+}
+
+/* ===== DESKTOP (1024px ou mais) ===== */
+@media (min-width: 1024px) {
+    .main-container {
+        flex-direction: row;
+        height: 700px;
+    }
+    
+    .map-wrapper {
+        flex: 2;
+        height: 100%;
+    }
+    
+    .sidebar {
+        flex: 1;
+    }
+    
+    .header-text h1 {
+        font-size: 36px;
+    }
+    
+    .header-text p {
+        font-size: 16px;
+    }
+    
+    .unitiva-logo {
+        height: 90px;
+    }
+    
+    .stats {
+        padding: 25px;
+    }
+    
+    .stat-number {
+        font-size: 32px;
+    }
+    
+    .agreements-panel {
+        max-height: calc(100vh - 400px);
+    }
+}
+
+/* ===== GRANDES TELAS ===== */
+@media (min-width: 1440px) {
+    .main-container {
+        height: 800px;
+    }
+    
+    .header-text h1 {
+        font-size: 42px;
+    }
+}
+
+/* Loading spinner */
+.loading-spinner {
+    text-align: center;
+    padding: 30px;
+    color: var(--primary-blue);
+}
+
+.loading-spinner i {
+    font-size: 30px;
+    margin-bottom: 10px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
